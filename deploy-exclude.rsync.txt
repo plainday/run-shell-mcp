@@ -1,0 +1,31 @@
+# Exclude patterns for rsync --exclude-from
+# Keep trailing slashes on directory entries for rsync.
+.git/
+.gitattributes
+.gitignore
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[codz]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.pytype/
+.hypothesis/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+logs/*.log
+run-logs/*.log
+run-logs/*.state.yml
+*.gitkeep
+run-shell-mcp.pid
+tests/

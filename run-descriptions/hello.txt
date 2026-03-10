@@ -1,0 +1,2 @@
+Print the hostname, current server time, and the first argument received by the MCP call.
+Args: message
