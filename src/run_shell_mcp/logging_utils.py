@@ -10,14 +10,20 @@ STDERR_MARKER = "--- stderr ---"
 
 
 def build_execution_log_path(logs_dir: Path, script_name: str, started_at: datetime) -> Path:
-    timestamp = started_at.strftime("%Y%m%d_%H%M%S")
+    timestamp = localize_for_filename(started_at).strftime("%Y%m%d_%H%M%S")
     return logs_dir / f"{script_name}_{timestamp}.log"
 
 
 def build_server_log_path(logs_dir: Path, level: str, now: datetime | None = None) -> Path:
-    now = now or datetime.now(UTC)
+    now = localize_for_filename(now or datetime.now(UTC))
     timestamp = now.strftime("%Y%m%d_%H%M%S")
     return logs_dir / f"mcp_{timestamp}_{level.upper()}.log"
+
+
+def localize_for_filename(value: datetime) -> datetime:
+    if value.tzinfo is None:
+        return value
+    return value.astimezone()
 
 
 def write_execution_log(log_path: Path, result: ExecutionResult) -> None:
